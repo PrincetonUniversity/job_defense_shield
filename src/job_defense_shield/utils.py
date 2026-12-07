@@ -1,6 +1,5 @@
 import os
 import sys
-import re
 import glob
 import smtplib
 import ssl
@@ -310,10 +309,18 @@ def prepare_datetimes(starttime: Optional[str],
         return start_date, end_date
 
 
-def gpus_per_job(tres: str) -> int:
+def gpus_per_job(alloctres: str) -> int:
     """Return the number of allocated GPUs."""
-    gpus = re.findall(r"gres/gpu=\d+", tres)
-    return int(gpus[0].replace("gres/gpu=", "")) if gpus else 0
+    typed_total = 0
+    for item in alloctres.split(","):
+        key, sep, val = item.partition("=")
+        if not sep or not val.isdigit():
+            continue
+        if key == "gres/gpu":
+            return int(val)
+        if key.startswith("gres/gpu:"):
+            typed_total += int(val)
+    return typed_total
 
 
 def apply_strict_start(df: pd.DataFrame,

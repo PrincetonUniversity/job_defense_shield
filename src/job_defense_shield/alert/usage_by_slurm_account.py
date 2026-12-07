@@ -37,6 +37,14 @@ class UsageBySlurmAccount(Alert):
                                          if row["cluster"] == cluster and
                                             row["partition"] == p
                                          else row[field], axis="columns")
+        renamings = {"cluster": "Cluster",
+                     "partition": "Partition",
+                     "account": "Account",
+                     "user": "User",
+                     "users": "Users",
+                     "cpu-hours": "CPU-Hours",
+                     "gpu-hours": "GPU-Hours"}
+        self.gp.rename(columns=renamings, inplace=True)
 
         # dataframe 2 of 2 where the values for each user are explicit
         d = {"cpu-hours":"sum",
@@ -48,6 +56,7 @@ class UsageBySlurmAccount(Alert):
                                                 ascending=[True, True, True, False])
         cols = ["cpu-hours", "gpu-hours"]
         self.by_user[cols] = self.by_user[cols].apply(round).astype("int64")
+        self.by_user.rename(columns=renamings, inplace=True)
 
     def generate_report_for_admins(self, keep_index: bool=False) -> str:
         by_acct = self.gp.to_string(index=keep_index, justify="center")

@@ -1,8 +1,8 @@
-import os
-import sys
 import glob
+import os
 import smtplib
 import ssl
+import sys
 from datetime import datetime
 from datetime import timedelta
 from .efficiency import get_stats_dict
@@ -11,9 +11,10 @@ from typing import Optional
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 
-import yaml
 import numpy as np
 import pandas as pd
+import requests
+import yaml
 
 
 # conversion factors
@@ -434,6 +435,35 @@ def send_email(email_body: str,
     else:
         with smtplib.SMTP('localhost') as server:
             server.sendmail(sender, addressee, msg.as_string())
+
+
+def post_to_slack(email_body: str,
+                  slack_webhook: str,
+                  subject: str,
+                  verbose: bool) -> None:
+    """Send the email body to a Slack channel in a fixed-width font."""
+    if len(email_body) >= 3000:
+        email_body = email_body[:2900]
+    wrapped_body = f"```{email_body}```"
+    payload = {
+        "text": subject,
+        "blocks": [
+            {
+                "type": "section",
+                "text": {
+                    "type": "mrkdwn",
+                    "text": wrapped_body
+                }
+            }
+        ]
+    }
+    try:
+        response = requests.post(slack_webhook, json=payload, timeout=10)
+        response.raise_for_status()
+    except requests.exceptions.HTTPError as err:
+        print(f"HTTP error: {err} | Details: {response.text}")
+    except requests.exceptions.RequestException as err:
+        print(f"Network error: {err}")
 
 
 def send_email_enhanced(email_body: str,

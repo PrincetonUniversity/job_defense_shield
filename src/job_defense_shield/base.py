@@ -1,11 +1,11 @@
 import os
 import sys
-from time import time
+from time import sleep, time
 from datetime import datetime
 from abc import abstractmethod
 import pandas as pd
 
-from .utils import send_email
+from .utils import send_email, post_to_slack
 from .utils import SECONDS_PER_HOUR as sph
 from .utils import HOURS_PER_DAY as hpd
 from .efficiency import get_nodelist
@@ -36,6 +36,7 @@ class Alert:
         self.emails = []
         self.email_file = None
         self.admin_emails = []
+        self.slack_webhooks = []
         self.min_run_time = 0
         self.include_running_jobs = False
         self.show_all_users = False
@@ -45,6 +46,8 @@ class Alert:
             setattr(self, key, props[key])
         if hasattr(self, "partitions") and isinstance(self.partitions, str):
             self.partitions = [self.partitions]
+        if hasattr(self, "slack_webhooks") and isinstance(self.slack_webhooks, str):
+            self.slack_webhooks = [self.slack_webhooks]
         self._add_required_fields()
         self._filter_and_add_new_fields()
         if self.vbase and not os.path.exists(self.vbase):
@@ -80,6 +83,7 @@ class Alert:
            cancel_zero_gpu_jobs. Note that ldap_lookup_mail will return an
            empty string if it encounters trouble. This explains the counter
            and the check for user_email_address not evaluating to False.
+           The email body can be sent to Slack via a webhook.
         """
         if not self.no_emails_to_users:
             email_not_found = []
@@ -125,6 +129,13 @@ class Alert:
                                    smtp_password=self.smtp_password,
                                    smtp_port=self.smtp_port,
                                    verbose=self.verbose)
+                for slack_webhook in self.slack_webhooks:
+                    if usr is not None or (usr is None and self.warnings_to_admin):
+                        post_to_slack(email,
+                                      slack_webhook,
+                                      subject=self.email_subject,
+                                      verbose=self.verbose)
+                        sleep(3)
                 if self.no_emails_to_users:
                     print(email)
 

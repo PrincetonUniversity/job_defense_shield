@@ -49,8 +49,8 @@ cluster  partition   users   cpu-hours     gpu-hours
 ------------------------------------------------------
 traverse        all    1    189987 (100%) 47497 (100%)
 ======================================================
-     Start: Fri Mar 07, 2025 at 11:27 AM
-       End: Fri Mar 14, 2025 at 11:27 AM
+     Start: Fri Jan 15, 2027 at 11:27 AM
+       End: Fri Jan 22, 2027 at 11:27 AM
 ```
 
 ## Configuration File

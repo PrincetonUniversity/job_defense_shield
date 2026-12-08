@@ -23,8 +23,8 @@ $ job_defense_shield --longest-queued
 62999688 u23026  della    1   gpu-medium        gpu   4       4  
 62998454 u87234  della    1    gpu-short gpu-shared   4       4  
 -------------------------------------------------------------------
-     Start: Sun Mar 16, 2025 at 09:13 PM
-       End: Sun Mar 23, 2025 at 09:13 PM
+     Start: Fri Jan 15, 2027 at 09:13 PM
+       End: Fri Jan 22, 2027 at 09:13 PM
 ```
 
 ## Configuration File

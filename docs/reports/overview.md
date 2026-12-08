@@ -31,6 +31,8 @@ ${JDS}/bin/job_defense_shield --report \
                               --too-much-cpu-mem-per-gpu \
                               --too-many-cores-per-gpu \
                               --gpu-model-too-powerful \
+                              --high-util-but-low-sm \
+                              --low-tc-utilization \
                               --multinode-gpu-fragmentation \
                               --excessive-time-gpu \
                               --zero-cpu-utilization \
@@ -44,5 +46,4 @@ ${JDS}/bin/job_defense_shield --report \
                               --most-gpus \
                               --most-cores \
                               --jobs-overview \
-                              > ${JDS}/log/report.log 2>&1
-```
+                              > ${JDS}/log/report.log 2>&1```

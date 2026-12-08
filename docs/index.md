@@ -38,8 +38,8 @@ Which users have wasted the most GPU-hours?
 ---------------------------------------------------------------------
    Cluster: della
 Partitions: gpu, llm
-     Start: Wed Feb 12, 2027 at 09:50 AM
-       End: Wed Feb 19, 2027 at 09:50 AM
+     Start: Fri Jan 15, 2027 at 09:50 AM
+       End: Fri Jan 22, 2027 at 09:50 AM
 ```
 
 Which users are over-allocating the most CPU memory?
@@ -57,8 +57,8 @@ Which users are over-allocating the most CPU memory?
 ----------------------------------------------------------------------------
    Cluster: tiger
 Partitions: cpu
-     Start: Wed Feb 12, 2027 at 09:50 AM
-       End: Wed Feb 19, 2027 at 09:50 AM
+     Start: Fri Jan 15, 2027 at 11:20 AM
+       End: Fri Jan 22, 2027 at 11:20 AM
 ```
 
 ## Example Emails

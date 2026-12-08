@@ -22,8 +22,8 @@ $ job_defense_shield --most-gpus
 63027060  u32309  della     8    1       8      F     pli-c   0.0     --  
 63036518  u72188  della     8    1       1      F     pli-c   0.4     0%  
 --------------------------------------------------------------------------
-     Start: Sun Mar 16, 2025 at 08:19 PM
-       End: Sun Mar 23, 2025 at 08:19 PM
+     Start: Fri Jan 15, 2027 at 08:19 PM
+       End: Fri Jan 22, 2027 at 08:19 PM
 ```
 
 ## Configuration File
